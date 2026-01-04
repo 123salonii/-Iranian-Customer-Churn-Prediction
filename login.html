@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-gray-100 to-gray-200 min-h-screen flex items-center justify-center">
+
+    <!-- Login Card -->
+    <div class="w-full max-w-md p-10 rounded-2xl shadow-2xl bg-white/70 backdrop-blur-xl border border-gray-300">
+        
+        <h1 class="text-3xl font-bold text-blue-700 text-center mb-6">Login</h1>
+
+        <!-- Avatar / Logo -->
+        <div class="flex justify-center mb-6">
+            <img src="https://i.ibb.co/2k5rY4j/avatar-user.png" alt="Logo" class="w-20 h-20 rounded-full shadow-lg border-4 border-white">
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="flex flex-col gap-5">
+
+            <div class="flex flex-col">
+                <label class="text-gray-700 font-semibold mb-2">Email</label>
+                <input type="email" id="email" placeholder="you@example.com" required
+                       class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div class="flex flex-col">
+                <label class="text-gray-700 font-semibold mb-2">Password</label>
+                <input type="password" id="password" placeholder="********" required
+                       class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <button type="submit"
+                    class="bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold shadow hover:bg-blue-800 transition">
+                Login
+            </button>
+
+        </form>
+
+        <p class="mt-6 text-center text-gray-500">
+            Don't have an account? 
+            <a href="register.html" class="text-blue-700 font-semibold hover:underline">Sign up</a>
+        </p>
+
+        <p class="mt-6 text-center text-gray-400 text-sm">
+            © 2025 Telecom Churn Prediction
+        </p>
+
+    </div>
+
+    <!-- JS to handle login -->
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // prevent form submission
+
+            // Get input values (you can add validation here)
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // For now, any email/password works
+            if(email && password){
+                // Redirect to dashboard page
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Please enter email and password');
+            }
+        });
+    </script>
+
+</body>
+</html>
